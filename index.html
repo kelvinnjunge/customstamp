@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customised Stamps Kenya | Rubber Stamps, Seals & Embossers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --red:#c0392b;--dark:#1a1208;--gold:#d4a017;
+      --cream:#faf6ef;--ink:#2c1810;--stamp:#8b1a1a;--light:#fff8f0;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+
+    /* TOP BAR */
+    .topbar{background:var(--dark);color:#e8d5a3;font-size:.82rem;padding:.55rem 1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem}
+    .topbar a{color:var(--gold);text-decoration:none;font-weight:700}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:3px solid var(--red);display:flex;justify-content:space-between;align-items:center;padding:.9rem 2rem;box-shadow:0 2px 12px rgba(0,0,0,.09)}
+    .logo{display:flex;align-items:center;gap:.75rem}
+    .logo-icon{width:48px;height:48px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+    .brand-name{font-family:'Playfair Display',serif;font-size:1.28rem;color:var(--stamp);font-weight:900;line-height:1.1}
+    .brand-sub{font-size:.68rem;color:#999;letter-spacing:.18em;text-transform:uppercase}
+    .nav-links{display:flex;gap:1.8rem;list-style:none}
+    .nav-links a{text-decoration:none;color:var(--ink);font-weight:500;font-size:.92rem;position:relative}
+    .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--red);transition:width .25s}
+    .nav-links a:hover::after{width:100%}
+    .nav-cta{background:var(--red)!important;color:#fff!important;padding:.48rem 1.2rem;border-radius:4px;font-weight:700!important}
+    .nav-cta::after{display:none!important}
+    @media(max-width:820px){.nav-links{display:none}}
+
+    /* HERO */
+    .hero{min-height:90vh;background:linear-gradient(135deg,rgba(26,18,8,.9) 0%,rgba(139,26,26,.75) 100%),url('https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=1600&q=80') center/cover no-repeat;display:flex;align-items:center;padding:5rem 2rem;position:relative;overflow:hidden}
+    .hero::before{content:'STAMPS';position:absolute;right:-3rem;top:50%;transform:translateY(-50%) rotate(12deg);font-family:'Playfair Display',serif;font-size:clamp(7rem,16vw,17rem);color:rgba(255,255,255,.04);font-weight:900;pointer-events:none;white-space:nowrap}
+    .hero-content{max-width:680px}
+    .hero-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:.77rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:.35rem .9rem;border-radius:3px;margin-bottom:1.3rem}
+    .hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4rem);color:#fff;line-height:1.12;margin-bottom:1.2rem}
+    .hero h1 em{color:var(--gold);font-style:normal}
+    .hero p{color:rgba(255,255,255,.8);font-size:1.07rem;line-height:1.75;margin-bottom:2.2rem;max-width:540px}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-primary{background:var(--red);color:#fff;padding:.85rem 2rem;border-radius:5px;font-weight:700;font-size:1rem;text-decoration:none;border:2px solid var(--red);transition:all .22s}
+    .btn-primary:hover{background:#fff;color:var(--red)}
+    .btn-outline{background:transparent;color:#fff;padding:.85rem 2rem;border-radius:5px;font-weight:600;font-size:1rem;text-decoration:none;border:2px solid rgba(255,255,255,.5);transition:all .22s}
+    .btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+    .hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;flex-wrap:wrap}
+    .stat-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold)}
+    .stat-label{font-size:.75rem;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em}
+
+    /* WHY STRIP */
+    .why-strip{background:var(--dark);padding:2.5rem 2rem}
+    .why-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;text-align:center}
+    .why-icon{font-size:2rem;margin-bottom:.6rem}
+    .why-title{font-weight:700;font-size:.93rem;color:var(--gold);margin-bottom:.3rem}
+    .why-desc{font-size:.82rem;color:rgba(255,255,255,.6);line-height:1.5}
+
+    /* SECTION COMMONS */
+    section{padding:5rem 2rem}
+    .container{max-width:1100px;margin:0 auto}
+    .section-label{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-bottom:.6rem}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.7rem);color:var(--ink);margin-bottom:.9rem}
+    .section-desc{color:#666;max-width:560px;line-height:1.75;margin-bottom:3rem}
+
+    /* SERVICES WITH IMAGES */
+    .services{background:var(--light)}
+    .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.6rem}
+    .service-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 4px 22px rgba(0,0,0,.07);transition:transform .25s,box-shadow .25s;border-top:4px solid var(--red)}
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,.14)}
+    .service-img{width:100%;height:200px;object-fit:cover;display:block}
+    .service-body{padding:1.4rem 1.6rem 1.8rem}
+    .service-body h3{font-family:'Playfair Display',serif;font-size:1.18rem;color:var(--stamp);margin-bottom:.45rem}
+    .service-body p{font-size:.87rem;color:#666;line-height:1.65;margin-bottom:1rem}
+    .price-tag{display:inline-flex;align-items:center;gap:.5rem;background:var(--cream);border:1.5px solid var(--gold);border-radius:50px;padding:.3rem .9rem;margin-bottom:1rem}
+    .price-from{font-size:.72rem;color:#888;text-transform:uppercase;letter-spacing:.08em}
+    .price-amount{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:900;color:var(--red)}
+    .price-unit{font-size:.72rem;color:#888}
+    .service-link{font-size:.85rem;font-weight:700;color:var(--red);text-decoration:none;letter-spacing:.04em}
+    .service-link:hover{text-decoration:underline}
+
+    /* PRICING TABLE */
+    .pricing{background:#fff}
+    .pricing-table{width:100%;border-collapse:collapse;border-radius:12px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.08)}
+    .pricing-table thead{background:var(--stamp);color:#fff}
+    .pricing-table th{padding:1.1rem 1.4rem;text-align:left;font-size:.88rem;letter-spacing:.06em;text-transform:uppercase}
+    .pricing-table td{padding:.95rem 1.4rem;font-size:.92rem;border-bottom:1px solid #f0e8e0}
+    .pricing-table tbody tr:last-child td{border-bottom:none}
+    .pricing-table tbody tr:nth-child(even){background:var(--cream)}
+    .price-cell{font-weight:700;color:var(--red);white-space:nowrap}
+    .badge-fast{display:inline-block;background:#e8f5e9;color:#2e7d32;font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:3px;margin-left:.4rem}
+    .badge-popular{display:inline-block;background:#fff3e0;color:#e65100;font-size:.7rem;font-weight:700;padding:.15rem .5rem;border-radius:3px;margin-left:.4rem}
+    .note-box{margin-top:1.5rem;background:var(--cream);border-left:4px solid var(--gold);padding:1rem 1.4rem;border-radius:0 8px 8px 0;font-size:.88rem;color:#666}
+
+    /* PROCESS */
+    .process{background:var(--cream)}
+    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.8rem;counter-reset:step}
+    .step{position:relative;padding:2rem 1.5rem;border-radius:10px;background:#fff;counter-increment:step;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+    .step::before{content:counter(step,decimal-leading-zero);font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--red);opacity:.15;position:absolute;top:1rem;right:1.2rem;line-height:1}
+    .step-icon{font-size:2rem;margin-bottom:.8rem}
+    .step h3{font-weight:700;font-size:1.05rem;margin-bottom:.4rem;color:var(--ink)}
+    .step p{font-size:.85rem;color:#777;line-height:1.6}
+
+    /* TESTIMONIALS */
+    .testimonials{background:var(--stamp)}
+    .testimonials .section-title{color:#fff}
+    .testimonials .section-label{color:var(--gold)}
+    .testimonials .section-desc{color:rgba(255,255,255,.7)}
+    .reviews-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+    .review-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:1.8rem}
+    .stars{color:var(--gold);font-size:1.1rem;margin-bottom:1rem;letter-spacing:.1em}
+    .review-text{color:rgba(255,255,255,.85);font-size:.92rem;line-height:1.75;margin-bottom:1.2rem;font-style:italic}
+    .reviewer{display:flex;align-items:center;gap:.8rem}
+    .reviewer-avatar{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--dark);font-size:1rem}
+    .reviewer-name{font-weight:600;color:#fff;font-size:.9rem}
+    .reviewer-role{font-size:.77rem;color:rgba(255,255,255,.55)}
+
+    /* CONTACT */
+    .contact{background:var(--light)}
+    .contact-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+    @media(max-width:700px){.contact-wrapper{grid-template-columns:1fr}}
+    .contact-info-items{display:flex;flex-direction:column;gap:1.5rem}
+    .contact-item{display:flex;gap:1.1rem;align-items:flex-start}
+    .contact-icon{width:46px;height:46px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+    .contact-item h4{font-weight:700;font-size:.93rem;color:var(--ink);margin-bottom:.2rem}
+    .contact-item p,.contact-item a{font-size:.9rem;color:#666;text-decoration:none;line-height:1.6}
+    .contact-item a:hover{color:var(--red)}
+    .contact-form{display:flex;flex-direction:column;gap:1rem}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+    @media(max-width:500px){.form-row{grid-template-columns:1fr}}
+    .form-field{display:flex;flex-direction:column;gap:.4rem}
+    .form-field label{font-size:.82rem;font-weight:600;color:var(--ink)}
+    .form-field input,.form-field textarea,.form-field select{padding:.7rem .95rem;border:1.5px solid #ddd;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:.92rem;color:var(--ink);background:#fff;transition:border-color .2s}
+    .form-field input:focus,.form-field textarea:focus,.form-field select:focus{outline:none;border-color:var(--red)}
+    .form-field textarea{resize:vertical;min-height:120px}
+    .btn-submit{background:var(--red);color:#fff;border:none;padding:.9rem 2rem;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.04em;transition:background .22s,transform .15s}
+    .btn-submit:hover{background:var(--stamp);transform:translateY(-1px)}
+
+    /* WHATSAPP FLOAT */
+    .wa-float{position:fixed;bottom:2rem;right:2rem;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;box-shadow:0 4px 18px rgba(37,211,102,.5);text-decoration:none;z-index:999;animation:pulse 2.5s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 4px 18px rgba(37,211,102,.5)}50%{box-shadow:0 4px 28px rgba(37,211,102,.75)}}
+
+    /* FOOTER */
+    footer{background:var(--dark);color:rgba(255,255,255,.6);padding:3.5rem 2rem 1.5rem}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem}
+    @media(max-width:700px){.footer-grid{grid-template-columns:1fr}}
+    .footer-brand-name{font-family:'Playfair Display',serif;color:#fff;font-size:1.4rem;font-weight:900;margin-bottom:.6rem}
+    .footer-brand p{font-size:.87rem;line-height:1.7}
+    .footer-col h4{color:var(--gold);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+    .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.55rem}
+    .footer-col ul li a{color:rgba(255,255,255,.6);text-decoration:none;font-size:.87rem}
+    .footer-col ul li a:hover{color:var(--gold)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.3rem;font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+    /* ANIMATIONS */
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+    .hero-content>*{animation:fadeUp .7s both}
+    .hero-content .hero-badge{animation-delay:.1s}
+    .hero-content h1{animation-delay:.22s}
+    .hero-content p{animation-delay:.34s}
+    .hero-content .hero-btns{animation-delay:.46s}
+    .hero-content .hero-stats{animation-delay:.58s}
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>📍 Nairobi, Kenya &nbsp;|&nbsp; Mon–Sat: 8:00 AM – 6:00 PM &nbsp;|&nbsp; Fast Delivery Nationwide</span>
+  <span>📞 Call/WhatsApp: <a href="tel:0778046004">0778046004</a></span>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🔏</div>
+    <div>
+      <div class="brand-name">Customised Stamps</div>
+      <div class="brand-sub">Kenya</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Products</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:0778046004" class="nav-cta">📞 0778046004</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-badge">🇰🇪 Kenya's #1 Custom Stamp Maker</span>
+    <h1>Premium <em>Customised Stamps</em><br>Made Fast in Nairobi</h1>
+    <p>Quality rubber stamps, self-inking stamps, company seals, and embossers — made to your exact design and delivered across Kenya within 24 hours.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/254778046004?text=Hello%20Customised%20Stamps!%20I%27d%20like%20to%20order%20a%20stamp." class="btn-primary">💬 Order on WhatsApp</a>
+      <a href="#pricing" class="btn-outline">View Prices ↓</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">5,000+</div><div class="stat-label">Stamps Delivered</div></div>
+      <div class="stat"><div class="stat-num">24 hrs</div><div class="stat-label">Turnaround</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Satisfaction</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US STRIP -->
+<div class="why-strip">
+  <div class="why-grid">
+    <div>
+      <div class="why-icon">🚀</div>
+      <div class="why-title">Same-Day Delivery</div>
+      <div class="why-desc">Order before noon, receive in Nairobi same day</div>
+    </div>
+    <div>
+      <div class="why-icon">💎</div>
+      <div class="why-title">Premium Quality</div>
+      <div class="why-desc">Crisp impressions, durable materials, lasting results</div>
+    </div>
+    <div>
+      <div class="why-icon">💰</div>
+      <div class="why-title">Lowest Prices</div>
+      <div class="why-desc">No hidden charges — what you see is what you pay</div>
+    </div>
+    <div>
+      <div class="why-icon">🎨</div>
+      <div class="why-title">Free Design Proof</div>
+      <div class="why-desc">We send a digital preview before printing anything</div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES WITH IMAGES -->
+<section class="services" id="services">
+  <div class="container">
+    <span class="section-label">Our Products</span>
+    <h2 class="section-title">Customised Stamps Products</h2>
+    <p class="section-desc">Every stamp is made to order with your exact text, logo, and size. Browse our full range below — all prices include free design.</p>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1614332287897-cdc485fa562d?w=600&q=80"
+          alt="Self-inking rubber stamp"
+          onerror="this.style.background='linear-gradient(135deg,#fde8e8,#f5c6c6)';this.removeAttribute('src')"/>
+        <div class="service-body">
+          <h3>Self-Inking Stamps</h3>
+          <p>Re-inks automatically with every impression. Best for offices, banks, and high-volume daily use. Multiple sizes and ink colours available.</p>
+          <div class="price-tag">
+            <span class="price-from">From</span>
+            <span class="price-amount">KSh 800</span>
+            <span class="price-unit">/ stamp</span>
+          </div><br>
+          <a href="#contact" class="service-link">Order Now →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1568952433726-3896e3881c65?w=600&q=80"
+          alt="Company round seal"
+          onerror="this.style.background='linear-gradient(135deg,#e8f0fd,#b8cef5)';this.removeAttribute('src')"/>
+        <div class="service-body">
+          <h3>Company Seals &amp; Round Stamps</h3>
+          <p>Official company seals and round stamps — accepted by KRA, banks, NHIF, NSSF, and government offices across Kenya.</p>
+          <div class="price-tag">
+            <span class="price-from">From</span>
+            <span class="price-amount">KSh 1,200</span>
+            <span class="price-unit">/ seal</span>
+          </div><br>
+          <a href="#contact" class="service-link">Order Now →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80"
+          alt="Signature stamp"
+          onerror="this.style.background='linear-gradient(135deg,#e8fdf0,#b8f5cc)';this.removeAttribute('src')"/>
+        <div class="service-body">
+          <h3>Signature Stamps</h3>
+          <p>Your exact signature reproduced in a precision stamp. Perfect for doctors, executives, architects, and professionals who sign frequently.</p>
+          <div class="price-tag">
+            <span class="price-from">From</span>
+            <span class="price-amount">KSh 900</span>
+            <span class="price-unit">/ stamp</span>
+          </div><br>
+          <a href="#contact" class="service-link">Order Now →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&q=80"
+          alt="Date stamp"
+          onerror="this.style.background='linear-gradient(135deg,#fdf5e8,#f5dcb8)';this.removeAttribute('src')"/>
+        <div class="service-body">
+          <h3>Date &amp; Numbering Stamps</h3>
+          <p>Automatic date stamps, sequential numbering machines, and combination date+text stamps for invoices, records, and documents.</p>
+          <div class="price-tag">
+            <span class="price-from">From</span>
+            <span class="price-amount">KSh 1,500</span>
+            <span class="price-unit">/ machine</span>
+          </div><br>
+          <a href="#contact" class="service-link">Order Now →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1579762715118-a6f1d4b934f1?w=600&q=80"
+          alt="Embosser seal"
+          onerror="this.style.background='linear-gradient(135deg,#f5e8fd,#dcb8f5)';this.removeAttribute('src')"/>
+        <div class="service-body">
+          <h3>Embossers &amp; Notary Seals</h3>
+          <p>Raised emboss seals for certificates, law firms, and notaries. Creates an elegant 3D impression on paper — no ink required.</p>
+          <div class="price-tag">
+            <span class="price-from">From</span>
+            <span class="price-amount">KSh 3,000</span>
+            <span class="price-unit">/ embosser</span>
+          </div><br>
+          <a href="#contact" class="service-link">Order Now →</a>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <img class="service-img"
+          src="https://images.unsplash.com/photo-1586780807580-64aad8c280bf?w=600&q=80"
+          alt="Pre-inked flash stamp"
+          onerror="this.style.background='linear-gradient(135deg,#fde8f0,#f5b8cc)';this.removeAttribute('src')"/>
+        <div class="service-body">
+          <h3>Pre-Inked Flash Stamps</h3>
+          <p>Ultra-fine detail reproduction for logos and artwork. Thousands of clean impressions before re-inking. Compact and travel-friendly.</p>
+          <div class="price-tag">
+            <span class="price-from">From</span>
+            <span class="price-amount">KSh 1,000</span>
+            <span class="price-unit">/ stamp</span>
+          </div><br>
+          <a href="#contact" class="service-link">Order Now →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PRICING TABLE -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <span class="section-label">Transparent Pricing</span>
+    <h2 class="section-title">Customised Stamps Price List</h2>
+    <p class="section-desc">All prices in Kenyan Shillings and include free design. Bulk discounts available for 5+ stamps. Prices may vary by size and complexity.</p>
+
+    <table class="pricing-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Size / Spec</th>
+          <th>Price (KSh)</th>
+          <th>Turnaround</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Self-Inking Stamp — Small</strong><span class="badge-popular">Popular</span></td>
+          <td>Up to 38×14 mm</td>
+          <td class="price-cell">KSh 800</td>
+          <td>Same Day <span class="badge-fast">Fast</span></td>
+        </tr>
+        <tr>
+          <td><strong>Self-Inking Stamp — Medium</strong></td>
+          <td>Up to 47×18 mm</td>
+          <td class="price-cell">KSh 1,000</td>
+          <td>Same Day</td>
+        </tr>
+        <tr>
+          <td><strong>Self-Inking Stamp — Large</strong></td>
+          <td>Up to 69×47 mm</td>
+          <td class="price-cell">KSh 1,500</td>
+          <td>24 Hours</td>
+        </tr>
+        <tr>
+          <td><strong>Round Company Seal</strong><span class="badge-popular">Popular</span></td>
+          <td>38 mm – 42 mm diameter</td>
+          <td class="price-cell">KSh 1,200</td>
+          <td>Same Day <span class="badge-fast">Fast</span></td>
+        </tr>
+        <tr>
+          <td><strong>Signature Stamp (Self-Inking)</strong></td>
+          <td>47×18 mm or custom</td>
+          <td class="price-cell">KSh 900</td>
+          <td>Same Day</td>
+        </tr>
+        <tr>
+          <td><strong>Date Stamp (Manual)</strong></td>
+          <td>Standard size</td>
+          <td class="price-cell">KSh 1,500</td>
+          <td>24 Hours</td>
+        </tr>
+        <tr>
+          <td><strong>Numbering Machine</strong></td>
+          <td>6–8 digit</td>
+          <td class="price-cell">KSh 2,000</td>
+          <td>24–48 Hours</td>
+        </tr>
+        <tr>
+          <td><strong>Pre-Inked Flash Stamp</strong></td>
+          <td>Up to 60×40 mm</td>
+          <td class="price-cell">KSh 1,000</td>
+          <td>Same Day</td>
+        </tr>
+        <tr>
+          <td><strong>Embosser (Desktop)</strong></td>
+          <td>38 mm – 45 mm seal</td>
+          <td class="price-cell">KSh 3,000</td>
+          <td>48 Hours</td>
+        </tr>
+        <tr>
+          <td><strong>Pocket Embosser / Notary</strong></td>
+          <td>Compact design</td>
+          <td class="price-cell">KSh 3,500</td>
+          <td>48 Hours</td>
+        </tr>
+        <tr>
+          <td><strong>Replacement Ink Pad</strong></td>
+          <td>All colours available</td>
+          <td class="price-cell">KSh 300</td>
+          <td>In Stock</td>
+        </tr>
+        <tr>
+          <td><strong>Bulk Order (10+ stamps)</strong></td>
+          <td>Mixed or same type</td>
+          <td class="price-cell">10% Discount</td>
+          <td>Negotiable</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box">
+      💡 <strong>Prices include free design and one revision.</strong> M-Pesa, bank transfer, and cash accepted.
+      WhatsApp us at <a href="tel:0778046004" style="color:var(--red);font-weight:700">0778046004</a> for a personalised quote on large or complex orders.
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process" id="process">
+  <div class="container">
+    <span class="section-label">How It Works</span>
+    <h2 class="section-title">Order in 4 Simple Steps</h2>
+    <p class="section-desc">No design experience needed — just tell us what you want and we handle everything.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-icon">💬</div>
+        <h3>Contact Us</h3>
+        <p>WhatsApp or call <strong>0778046004</strong>. Tell us your stamp type, text, logo, and quantity.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">🎨</div>
+        <h3>Approve Design</h3>
+        <p>We send a free digital proof within hours. Request unlimited revisions until you're happy.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">💳</div>
+        <h3>Pay via M-Pesa</h3>
+        <p>Pay via M-Pesa, bank transfer, or cash. We accept 50% deposit for large orders.</p>
+      </div>
+      <div class="step">
+        <div class="step-icon">📦</div>
+        <h3>Receive Your Stamp</h3>
+        <p>Pick up in Nairobi or receive via courier anywhere in Kenya. Same-day delivery available!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <span class="section-label">Client Reviews</span>
+    <h2 class="section-title">What Our Clients Say</h2>
+    <p class="section-desc">Trusted by hundreds of businesses and individuals across Kenya.</p>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Ordered 5 self-inking stamps for our law firm. Delivered same day, perfect quality. Customised Stamps Kenya is simply the best!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">JM</div>
+          <div>
+            <div class="reviewer-name">James Mwangi</div>
+            <div class="reviewer-role">Managing Partner, Nairobi</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Our company seal was done in under 4 hours! Very responsive on WhatsApp and the price was so fair. Highly recommended for any business."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">AK</div>
+          <div>
+            <div class="reviewer-name">Amina Kamau</div>
+            <div class="reviewer-role">CEO, Retail Business, Mombasa</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"They helped me design my signature stamp exactly as I wanted. Clear, durable, and delivered fast. My patients love it on their prescriptions!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">DO</div>
+          <div>
+            <div class="reviewer-name">Dr. David Otieno</div>
+            <div class="reviewer-role">Medical Doctor, Kisumu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <span class="section-label">Get In Touch</span>
+    <h2 class="section-title">Order Your Customised Stamp Today</h2>
+    <div class="contact-wrapper">
+      <div>
+        <p class="section-desc">Reach us via WhatsApp for the fastest response. Fill in the form and your order details go straight to our WhatsApp.</p>
+        <div class="contact-info-items">
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <h4>Phone / WhatsApp</h4>
+              <a href="tel:0778046004">0778046004</a><br>
+              <a href="https://wa.me/254778046004">💬 Chat on WhatsApp →</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <h4>Location</h4>
+              <p>Nairobi, Kenya<br>Nationwide delivery available</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">⏰</div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Monday – Saturday: 8:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">💳</div>
+            <div>
+              <h4>Payment Methods</h4>
+              <p>M-Pesa &nbsp;|&nbsp; Bank Transfer &nbsp;|&nbsp; Cash</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="contact-form">
+          <div class="form-row">
+            <div class="form-field">
+              <label>Your Name</label>
+              <input type="text" id="f-name" placeholder="John Kamau"/>
+            </div>
+            <div class="form-field">
+              <label>Phone Number</label>
+              <input type="tel" id="f-phone" placeholder="07XXXXXXXX"/>
+            </div>
+          </div>
+          <div class="form-field">
+            <label>Stamp Type Needed</label>
+            <select id="f-type">
+              <option value="">Select stamp type…</option>
+              <option>Self-Inking Stamp (Small – KSh 800)</option>
+              <option>Self-Inking Stamp (Medium – KSh 1,000)</option>
+              <option>Self-Inking Stamp (Large – KSh 1,500)</option>
+              <option>Round Company Seal – KSh 1,200</option>
+              <option>Signature Stamp – KSh 900</option>
+              <option>Date Stamp – KSh 1,500</option>
+              <option>Numbering Machine – KSh 2,000</option>
+              <option>Pre-Inked Flash Stamp – KSh 1,000</option>
+              <option>Embosser – KSh 3,000</option>
+              <option>Pocket Embosser – KSh 3,500</option>
+              <option>Ink Pad Replacement – KSh 300</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Quantity</label>
+            <input type="number" id="f-qty" placeholder="e.g. 3" min="1"/>
+          </div>
+          <div class="form-field">
+            <label>Message / Requirements</label>
+            <textarea id="f-msg" placeholder="Describe your stamp — include text, logo details, size, ink colour, and any other requirements…"></textarea>
+          </div>
+          <button class="btn-submit" onclick="sendWhatsApp()">📨 Send Order via WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-brand-name">🔏 Customised Stamps Kenya</div>
+        <p>Your trusted partner for custom rubber stamps, company seals, and embossers in Kenya. Fast turnaround, premium quality, and affordable prices.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#services">Self-Inking Stamps</a></li>
+          <li><a href="#services">Company Seals</a></li>
+          <li><a href="#services">Signature Stamps</a></li>
+          <li><a href="#services">Date Stamps</a></li>
+          <li><a href="#services">Embossers</a></li>
+          <li><a href="#pricing">Full Price List</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:0778046004">📞 0778046004</a></li>
+          <li><a href="https://wa.me/254778046004">💬 WhatsApp Us</a></li>
+          <li><a href="#contact">📍 Nairobi, Kenya</a></li>
+          <li><a href="#process">How to Order</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 Customised Stamps Kenya. All rights reserved.</span>
+      <span>Made with ❤️ in Nairobi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/254778046004?text=Hello%20Customised%20Stamps!%20I%27d%20like%20to%20order%20a%20stamp." class="wa-float" title="WhatsApp Us">💬</a>
+
+<script>
+  function sendWhatsApp() {
+    const name  = document.getElementById('f-name').value  || 'Customer';
+    const phone = document.getElementById('f-phone').value || 'Not provided';
+    const type  = document.getElementById('f-type').value  || 'Not specified';
+    const qty   = document.getElementById('f-qty').value   || '1';
+    const msg   = document.getElementById('f-msg').value   || '';
+    const text  = encodeURIComponent(
+      `Hello Customised Stamps Kenya!\n\nName: ${name}\nPhone: ${phone}\nStamp Type: ${type}\nQuantity: ${qty}\nDetails: ${msg}`
+    );
+    window.open(`https://wa.me/254778046004?text=${text}`, '_blank');
+  }
+</script>
+</body>
+</html>
